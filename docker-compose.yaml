@@ -1,6 +1,8 @@
 services:
 
   mongodb:
+    # to move to mongo 9: change to mongo:8.0, backup, run db.adminCommand({setFeatureCompatibilityVersion: "8.0", confirm: true}), change to mongo:9, then repeat with "9.0"
+    # tested and working on a copy of volumes/ in a separate compose project and privmx-bridge 3.1.0
     image: mongo:7.0
     command: ["--replSet", "rs0", "--bind_ip_all"]
     ulimits:
